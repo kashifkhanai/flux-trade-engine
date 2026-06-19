@@ -41,8 +41,8 @@ export function OrderBookIndicator({ price, sentimentRatio, symbol, bids, asks }
   };
 
   return (
-    <div className="bg-[#0c0c0c] rounded-xl border border-white/10 p-5 shadow-lg flex flex-col h-[480px] overflow-hidden">
-      <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
+    <div className="bg-[#0c0c0c] rounded-xl border border-white/10 p-2 sm:p-5 shadow-lg flex flex-col h-[300px] sm:h-[480px] overflow-hidden">
+      <div className="flex justify-between items-center mb-2 sm:mb-4 pb-1.5 sm:pb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <Flame className="w-4 h-4 text-[#D4AF37]" />
           <h2 className="text-white text-xs uppercase tracking-wider font-semibold">Orderbook Depth</h2>
@@ -103,7 +103,7 @@ export function OrderBookIndicator({ price, sentimentRatio, symbol, bids, asks }
         </div>
       </div>
 
-      <div className="my-3 py-2 bg-[#141414] rounded-lg border border-white/10 px-4 flex justify-between items-center text-xs font-mono">
+      <div className="my-1 sm:my-3 py-1 sm:py-2 bg-[#141414] rounded-lg border border-white/10 px-2 sm:px-4 flex justify-between items-center text-[10px] sm:text-xs font-mono">
         <div className="flex flex-col gap-0.5 min-w-0">
           <span className="text-white/30 text-[9px] uppercase tracking-wider font-semibold">Mid Price</span>
           <span className="text-white font-medium truncate">

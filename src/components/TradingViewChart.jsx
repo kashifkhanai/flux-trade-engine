@@ -100,7 +100,7 @@ export function TradingViewChart({
         secondsVisible: false,
       },
       width: chartContainerRef.current.clientWidth,
-      height: 400,
+      height: chartContainerRef.current.clientHeight || 400,
     });
 
     chartRef.current = chart;
@@ -162,8 +162,8 @@ export function TradingViewChart({
 
     const resizeObserver = new ResizeObserver((entries) => {
       if (entries.length === 0 || !chart) return;
-      const { width } = entries[0].contentRect;
-      chart.applyOptions({ width });
+      const { width, height } = entries[0].contentRect;
+      chart.applyOptions({ width, height });
     });
 
     resizeObserver.observe(chartContainerRef.current);
@@ -210,7 +210,7 @@ export function TradingViewChart({
   return (
     <div className="bg-[#0c0c0c] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col w-full relative">
       <div className="flex flex-col border-b border-white/5 bg-[#090909]">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-3 border-b border-white/5">
           <div className="flex items-center gap-3">
             <span className="text-white text-xs font-mono font-bold tracking-wider bg-[#141414] px-2.5 py-1 rounded border border-white/10">
               {symbol.toUpperCase()}
@@ -265,10 +265,10 @@ export function TradingViewChart({
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#0b0b0b]/80 min-h-[40px]">
+        <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-[#0b0b0b]/80 min-h-[40px]">
           {activeCandle ? (
-            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-mono text-white/50 w-full justify-between items-center">
-              <div className="flex flex-wrap gap-x-4">
+            <div className="flex flex-wrap gap-x-3 sm:gap-x-5 gap-y-1 sm:gap-y-1.5 text-[10px] sm:text-xs font-mono text-white/50 w-full justify-between items-center">
+              <div className="flex flex-wrap gap-x-2 sm:gap-x-4">
                 <div className="flex items-center gap-1">
                   <span className="text-white/30 text-[10px] uppercase font-bold">Open:</span>
                   <span className="text-white font-medium">
@@ -331,7 +331,7 @@ export function TradingViewChart({
         </div>
       </div>
 
-      <div className="w-full relative h-[400px] p-1" ref={chartContainerRef} id="tv_chart_container" />
+      <div className="w-full relative h-[280px] sm:h-[400px] p-1" ref={chartContainerRef} id="tv_chart_container" />
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-2 border-t border-white/5 bg-[#090909]/85 text-[10px] font-mono text-white/30">
         <div className="flex items-center gap-4">
