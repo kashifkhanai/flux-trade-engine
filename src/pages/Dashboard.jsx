@@ -34,6 +34,7 @@ export default function Dashboard() {
     candles,
     sentimentRatio,
     orderBook,
+    loadMoreHistory,
   } = useBinanceMarketData(selectedSymbol, selectedInterval);
 
   const [currentTime, setCurrentTime] = useState('');
@@ -89,7 +90,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <aside className="hidden md:flex w-64 bg-[#0c0c0c] border-r border-white/10 flex-col justify-between p-6 z-30 shrink-0">
+      <aside className="hidden md:flex w-56 bg-[#0c0c0c] border-r border-white/10 flex-col justify-between p-4 z-30 shrink-0">
         <div className="flex flex-col gap-8">
           {/* Platform Branding */}
           <div className="flex flex-col gap-1">
@@ -170,9 +171,9 @@ export default function Dashboard() {
         </div>
       </aside>
 
-      <main className="flex-grow p-1 sm:p-6 lg:p-8 flex flex-col gap-2 sm:gap-6 z-10 max-w-7xl mx-auto w-full mt-14 md:mt-0">
+      <main className="flex-grow p-1 sm:p-2 lg:p-3 flex flex-col gap-2 sm:gap-3 z-10 max-w-[1600px] mx-auto w-full mt-14 md:mt-0">
         {/* Desktop Detailed Header */}
-        <header className="hidden sm:flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-[#0c0c0c] border border-white/10 p-5 rounded-xl relative shadow-md">
+        <header className="hidden sm:flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-[#0c0c0c] border border-white/10 p-4 rounded-xl relative shadow-md order-1">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-white text-base font-semibold tracking-wider uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)] animate-pulse inline-block"></span>
@@ -198,7 +199,7 @@ export default function Dashboard() {
         </header>
 
         {/* Mobile Ultra-Slim Ticker Header */}
-        <div className="sm:hidden flex items-center justify-between gap-2 bg-[#0c0c0c] border border-white/10 p-1.5 rounded-lg shadow-md">
+        <div className="sm:hidden flex items-center justify-between gap-2 bg-[#0c0c0c] border border-white/10 p-1.5 rounded-lg shadow-md order-1">
           <CoinDropdown selectedSymbol={selectedSymbol} onSymbolChange={setSelectedSymbol} />
           
           <div className="flex items-center gap-2 pr-1">
@@ -217,7 +218,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1">
+        <div className="grid grid-cols-1 order-2 sm:order-3">
           <TradingViewChart
             candles={candles}
             symbol={selectedSymbol}
@@ -225,10 +226,11 @@ export default function Dashboard() {
             selectedInterval={selectedInterval}
             onChangeChartType={setSelectedChartType}
             onChangeInterval={setSelectedInterval}
+            onLoadMore={loadMoreHistory}
           />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2 order-3 sm:order-2">
           <StatCard
             title={`Last rate (${assetBase}/USDT)`}
             value={formatStatVal(price)}
@@ -263,7 +265,7 @@ export default function Dashboard() {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-3 order-4">
           <LiveTradesTable trades={recentTrades} symbol={selectedSymbol} />
 
           <OrderBookIndicator 
@@ -275,15 +277,6 @@ export default function Dashboard() {
           />
         </div>
 
-        <footer className="mt-4 bg-[#0c0c0c] border border-white/10 rounded-xl flex flex-col md:flex-row items-center p-6 gap-4 justify-between text-[11px] font-mono text-white/30">
-          <div className="flex flex-wrap gap-6 justify-center md:justify-start">
-            <span>MARKET SOURCE: SECURED BINANCE SOCKET WORKSPACE</span>
-            <span>SYSTEM CONVERGENCE: UTC MILLISECONDS</span>
-          </div>
-          <div className="text-white/40 text-center md:text-right hover:text-white/70 transition-colors uppercase tracking-widest text-[9px]">
-            FLUX TRADE ENGINE SYSTEMS
-          </div>
-        </footer>
       </main>
     </div>
   );

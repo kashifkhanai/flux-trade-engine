@@ -29,6 +29,7 @@ export function useBinanceMarketData(symbol, interval) {
   const socketRef = useRef(null);
   const reconnectTimeoutRef = useRef(null);
   const batchIntervalRef = useRef(null);
+  const isFetchingHistoryRef = useRef(false);
 
   useEffect(() => {
     setPrice(0);
@@ -84,6 +85,42 @@ export function useBinanceMarketData(symbol, interval) {
       console.error(err);
     }
   }, []);
+
+  const loadMoreHistory = useCallback(async () => {
+    if (isFetchingHistoryRef.current || candlesRef.current.length === 0) return;
+    
+    isFetchingHistoryRef.current = true;
+    try {
+      const oldestCandle = candlesRef.current[0];
+      const endTime = oldestCandle.time * 1000 - 1;
+      
+      const endpointSymbol = symbol.toUpperCase();
+      const response = await fetch(
+        `${BINANCE_REST_URL}/api/v3/klines?symbol=${endpointSymbol}&interval=${interval}&limit=500&endTime=${endTime}`
+      );
+      if (!response.ok) throw new Error('Failed to retrieve older historical data');
+      const data = await response.json();
+
+      const newOldCandles = data.map((d) => ({
+        time: Math.floor(Number(d[0]) / 1000),
+        open: Number(d[1]),
+        high: Number(d[2]),
+        low: Number(d[3]),
+        close: Number(d[4]),
+        volume: Number(d[5]),
+      }));
+
+      // Prevent duplicate fetching if the last batch returned empty
+      if (newOldCandles.length > 0) {
+        candlesRef.current = [...newOldCandles, ...candlesRef.current];
+        setCandles([...candlesRef.current]);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      isFetchingHistoryRef.current = false;
+    }
+  }, [symbol, interval]);
 
   useEffect(() => {
     batchIntervalRef.current = setInterval(() => {
@@ -259,5 +296,6 @@ export function useBinanceMarketData(symbol, interval) {
     candles,
     sentimentRatio,
     orderBook,
+    loadMoreHistory,
   };
 }
