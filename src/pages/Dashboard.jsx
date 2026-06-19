@@ -79,7 +79,17 @@ export default function Dashboard() {
       <div className="absolute top-[8%] left-[17%] w-[380px] h-[380px] bg-amber-500/4 rounded-full blur-[140px] pointer-events-none"></div>
       <div className="absolute bottom-[25%] right-[8%] w-[480px] h-[480px] bg-emerald-500/2 rounded-full blur-[150px] pointer-events-none"></div>
 
-      <aside className="w-full md:w-64 bg-[#0c0c0c] border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-between p-6 z-30 shrink-0">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-[#0c0c0c] border-b border-white/10 z-50 flex items-center justify-between px-4">
+        <span className="text-lg tracking-[0.2em] font-light text-white" style={{ fontFamily: 'Georgia, serif' }}>
+          FLUX<span className="text-[#D4AF37] font-bold">TRADE</span>
+        </span>
+        <div className="flex items-center gap-1.5 bg-[#121212] px-2.5 py-1 rounded-lg border border-white/10">
+           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)] animate-pulse"></span>
+           <span className="text-[9px] font-mono text-emerald-400">ACTIVE</span>
+        </div>
+      </div>
+
+      <aside className="hidden md:flex w-64 bg-[#0c0c0c] border-r border-white/10 flex-col justify-between p-6 z-30 shrink-0">
         <div className="flex flex-col gap-8">
           {/* Platform Branding */}
           <div className="flex flex-col gap-1">
@@ -160,8 +170,9 @@ export default function Dashboard() {
         </div>
       </aside>
 
-      <main className="flex-grow p-4 sm:p-6 lg:p-8 flex flex-col gap-6 z-10 max-w-7xl mx-auto w-full">
-        <header className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-[#0c0c0c] border border-white/10 p-5 rounded-xl relative shadow-md">
+      <main className="flex-grow p-1 sm:p-6 lg:p-8 flex flex-col gap-2 sm:gap-6 z-10 max-w-7xl mx-auto w-full mt-14 md:mt-0">
+        {/* Desktop Detailed Header */}
+        <header className="hidden sm:flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-[#0c0c0c] border border-white/10 p-5 rounded-xl relative shadow-md">
           <div className="flex flex-col gap-1.5">
             <h1 className="text-white text-base font-semibold tracking-wider uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)] animate-pulse inline-block"></span>
@@ -172,22 +183,52 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 items-center w-full lg:w-auto">
+          <div className="flex gap-3 items-center w-full lg:w-auto">
             <CoinDropdown selectedSymbol={selectedSymbol} onSymbolChange={setSelectedSymbol} />
 
-            {/* Current clock */}
             <div className="flex items-center gap-2.5 bg-[#121212] px-4 py-3 rounded-xl border border-white/10 font-mono text-xs text-gray-300">
               <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span className="tracking-wide">{currentTime || 'Syncing...'} UTC</span>
             </div>
 
-            <div className="relative hover:bg-white/5 p-3 rounded-xl border border-white/10 transition-colors text-white/40 hover:text-white cursor-pointer ml-auto sm:ml-0">
+            <div className="relative hover:bg-white/5 p-3 rounded-xl border border-white/10 transition-colors text-white/40 hover:text-white cursor-pointer">
               <Bell className="w-4 h-4" />
             </div>
           </div>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Mobile Ultra-Slim Ticker Header */}
+        <div className="sm:hidden flex items-center justify-between gap-2 bg-[#0c0c0c] border border-white/10 p-1.5 rounded-lg shadow-md">
+          <CoinDropdown selectedSymbol={selectedSymbol} onSymbolChange={setSelectedSymbol} />
+          
+          <div className="flex items-center gap-2 pr-1">
+            <span className={`text-[11px] font-mono font-bold ${price >= prevPrice ? 'text-emerald-400' : 'text-red-400'}`}>
+              {formatStatVal(price)}
+            </span>
+            {ticker.priceChangePercent !== undefined && (
+              <span className={`text-[9px] font-mono font-medium px-1.5 py-0.5 rounded ${
+                ticker.priceChangePercent >= 0
+                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/15'
+                  : 'bg-red-500/10 text-red-400 border border-red-500/15'
+              }`}>
+                {ticker.priceChangePercent >= 0 ? '+' : ''}{ticker.priceChangePercent.toFixed(2)}%
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1">
+          <TradingViewChart
+            candles={candles}
+            symbol={selectedSymbol}
+            chartType={selectedChartType}
+            selectedInterval={selectedInterval}
+            onChangeChartType={setSelectedChartType}
+            onChangeInterval={setSelectedInterval}
+          />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
           <StatCard
             title={`Last rate (${assetBase}/USDT)`}
             value={formatStatVal(price)}
@@ -222,18 +263,7 @@ export default function Dashboard() {
           />
         </div>
 
-        <div className="grid grid-cols-1">
-          <TradingViewChart
-            candles={candles}
-            symbol={selectedSymbol}
-            chartType={selectedChartType}
-            selectedInterval={selectedInterval}
-            onChangeChartType={setSelectedChartType}
-            onChangeInterval={setSelectedInterval}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-6">
           <LiveTradesTable trades={recentTrades} symbol={selectedSymbol} />
 
           <OrderBookIndicator 

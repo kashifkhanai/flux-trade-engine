@@ -23,8 +23,8 @@ export function LiveTradesTable({ trades, symbol }) {
   };
 
   return (
-    <div className="bg-[#0c0c0c] border border-white/10 rounded-xl p-5 shadow-lg flex flex-col h-[480px] overflow-hidden">
-      <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
+    <div className="bg-[#0c0c0c] border border-white/10 rounded-xl p-2 sm:p-5 shadow-lg flex flex-col h-[300px] sm:h-[480px] overflow-hidden">
+      <div className="flex justify-between items-center mb-2 sm:mb-4 pb-1.5 sm:pb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-[#D4AF37]" />
           <h2 className="text-white text-xs uppercase tracking-wider font-semibold">Live Trades Feed</h2>
@@ -35,7 +35,7 @@ export function LiveTradesTable({ trades, symbol }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 shadow-sm pb-2 text-[10px] uppercase tracking-wider font-mono text-white/40 font-semibold px-2">
+      <div className="grid grid-cols-4 shadow-sm pb-1 sm:pb-2 text-[9px] sm:text-[10px] uppercase tracking-wider font-mono text-white/40 font-semibold px-1 sm:px-2">
         <span className="text-left">Price (USDT)</span>
         <span className="text-right">Size ({baseAsset})</span>
         <span className="text-right">Total (USDT)</span>
@@ -55,7 +55,7 @@ export function LiveTradesTable({ trades, symbol }) {
             return (
               <div
                 key={trade.id}
-                className="grid grid-cols-4 items-center text-xs font-mono py-1.5 px-2 rounded hover:bg-white/5 transition-colors"
+                className="grid grid-cols-4 items-center text-[10px] sm:text-xs font-mono py-1 sm:py-1.5 px-1 sm:px-2 rounded hover:bg-white/5 transition-colors"
               >
                 <span
                   className={`text-left font-medium truncate ${
