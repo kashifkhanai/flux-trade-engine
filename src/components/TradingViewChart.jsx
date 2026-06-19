@@ -44,10 +44,16 @@ export function TradingViewChart({
   selectedInterval,
   onChangeChartType,
   onChangeInterval,
+  onLoadMore,
 }) {
   const chartContainerRef = useRef(null);
   const chartRef = useRef(null);
   const seriesRef = useRef(null);
+  const onLoadMoreRef = useRef(onLoadMore);
+
+  useEffect(() => {
+    onLoadMoreRef.current = onLoadMore;
+  }, [onLoadMore]);
 
   const [hoveredCandle, setHoveredCandle] = useState(null);
 
@@ -157,6 +163,14 @@ export function TradingViewChart({
         }
       } else {
         setHoveredCandle(null);
+      }
+    });
+
+    chart.timeScale().subscribeVisibleLogicalRangeChange((logicalRange) => {
+      if (logicalRange !== null && logicalRange.from < 15) {
+        if (onLoadMoreRef.current) {
+          onLoadMoreRef.current();
+        }
       }
     });
 
@@ -331,20 +345,7 @@ export function TradingViewChart({
         </div>
       </div>
 
-      <div className="w-full relative h-[280px] sm:h-[400px] p-1" ref={chartContainerRef} id="tv_chart_container" />
-
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-2 border-t border-white/5 bg-[#090909]/85 text-[10px] font-mono text-white/30">
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5 text-white/20" />
-            <span>RENDER ENGINE: <strong className="text-white/50">HTML5 Canvas</strong></span>
-          </span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <span>TIMEZONE: <strong className="text-[#D4AF37]">UTC Sync</strong></span>
-        </div>
-      </div>
+      <div className="w-full relative h-[280px] sm:h-[320px] p-1" ref={chartContainerRef} id="tv_chart_container" />
     </div>
   );
 }

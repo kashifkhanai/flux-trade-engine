@@ -41,7 +41,7 @@ export function OrderBookIndicator({ price, sentimentRatio, symbol, bids, asks }
   };
 
   return (
-    <div className="bg-[#0c0c0c] rounded-xl border border-white/10 p-2 sm:p-5 shadow-lg flex flex-col h-[300px] sm:h-[480px] overflow-hidden">
+    <div className="bg-[#0c0c0c] rounded-lg sm:rounded-xl border border-white/10 p-1.5 sm:p-5 shadow-lg flex flex-col h-[340px] sm:h-[480px] overflow-hidden">
       <div className="flex justify-between items-center mb-2 sm:mb-4 pb-1.5 sm:pb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <Flame className="w-4 h-4 text-[#D4AF37]" />
@@ -74,18 +74,18 @@ export function OrderBookIndicator({ price, sentimentRatio, symbol, bids, asks }
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col justify-end">
-        <div className="grid grid-cols-3 text-[10px] uppercase font-mono text-white/40 font-semibold mb-1.5 px-2">
-          <span className="text-left font-semibold">Price (USDT)</span>
-          <span className="text-right font-semibold">Size ({baseAsset})</span>
-          <span className="text-right font-semibold">Total ({baseAsset})</span>
+      <div className="flex-1 flex flex-col justify-end min-h-0">
+        <div className="grid grid-cols-[1.2fr_1fr_1fr] sm:grid-cols-3 gap-1 sm:gap-2 text-[9px] sm:text-[10px] uppercase font-mono text-white/40 font-semibold mb-1.5 px-1 sm:px-2">
+          <span className="text-left font-semibold truncate">Price (USDT)</span>
+          <span className="text-right font-semibold truncate">Size ({baseAsset})</span>
+          <span className="text-right font-semibold truncate">Total ({baseAsset})</span>
         </div>
 
         <div className="space-y-1 mt-1 flex flex-col justify-end overflow-hidden">
           {[...processedAsks].reverse().map((ask, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-3 relative items-center text-xs font-mono py-1 px-2 rounded hover:bg-white/5 transition-colors"
+              className="grid grid-cols-[1.2fr_1fr_1fr] sm:grid-cols-3 gap-1 sm:gap-2 relative items-center text-[10px] sm:text-xs font-mono py-0.5 sm:py-1 px-1 sm:px-2 rounded hover:bg-white/5 transition-colors"
             >
               <div
                 className="absolute inset-y-0.5 right-0 bg-red-500/10 rounded"
@@ -118,12 +118,12 @@ export function OrderBookIndicator({ price, sentimentRatio, symbol, bids, asks }
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col justify-start">
+      <div className="flex-1 flex flex-col justify-start min-h-0">
         <div className="space-y-1 flex flex-col overflow-hidden">
           {processedBids.map((bid, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-3 relative items-center text-xs font-mono py-1 px-2 rounded hover:bg-white/5 transition-colors"
+              className="grid grid-cols-[1.2fr_1fr_1fr] sm:grid-cols-3 gap-1 sm:gap-2 relative items-center text-[10px] sm:text-xs font-mono py-0.5 sm:py-1 px-1 sm:px-2 rounded hover:bg-white/5 transition-colors"
             >
               <div
                 className="absolute inset-y-0.5 right-0 bg-emerald-500/10 rounded"

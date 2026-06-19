@@ -23,7 +23,7 @@ export function LiveTradesTable({ trades, symbol }) {
   };
 
   return (
-    <div className="bg-[#0c0c0c] border border-white/10 rounded-xl p-2 sm:p-5 shadow-lg flex flex-col h-[300px] sm:h-[480px] overflow-hidden">
+    <div className="bg-[#0c0c0c] border border-white/10 rounded-lg sm:rounded-xl p-1.5 sm:p-5 shadow-lg flex flex-col h-[340px] sm:h-[480px] overflow-hidden">
       <div className="flex justify-between items-center mb-2 sm:mb-4 pb-1.5 sm:pb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-[#D4AF37]" />
@@ -35,14 +35,14 @@ export function LiveTradesTable({ trades, symbol }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 shadow-sm pb-1 sm:pb-2 text-[9px] sm:text-[10px] uppercase tracking-wider font-mono text-white/40 font-semibold px-1 sm:px-2">
-        <span className="text-left">Price (USDT)</span>
-        <span className="text-right">Size ({baseAsset})</span>
-        <span className="text-right">Total (USDT)</span>
-        <span className="text-right">Time</span>
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-1 sm:gap-2 shadow-sm pb-1 sm:pb-2 text-[9px] sm:text-[10px] uppercase tracking-wider font-mono text-white/40 font-semibold px-1 sm:px-2">
+        <span className="text-left truncate">Price (USDT)</span>
+        <span className="text-right truncate">Size ({baseAsset})</span>
+        <span className="text-right hidden sm:block truncate">Total (USDT)</span>
+        <span className="text-right truncate">Time</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 mt-2 scrollbar-thin scrollbar-thumb-white/10">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1 mt-2 scrollbar-thin scrollbar-thumb-white/10">
         {trades.length === 0 ? (
           <div className="flex items-center justify-center h-full text-white/20 text-xs font-mono">
             Awaiting Stream Packet...
@@ -55,7 +55,7 @@ export function LiveTradesTable({ trades, symbol }) {
             return (
               <div
                 key={trade.id}
-                className="grid grid-cols-4 items-center text-[10px] sm:text-xs font-mono py-1 sm:py-1.5 px-1 sm:px-2 rounded hover:bg-white/5 transition-colors"
+                className="grid grid-cols-3 sm:grid-cols-4 gap-1 sm:gap-2 items-center text-[10px] sm:text-xs font-mono py-0.5 sm:py-1.5 px-1 sm:px-2 rounded hover:bg-white/5 transition-colors"
               >
                 <span
                   className={`text-left font-medium truncate ${
@@ -73,14 +73,14 @@ export function LiveTradesTable({ trades, symbol }) {
                   {formatQty(trade.quantity)}
                 </span>
 
-                <span className="text-right text-white/50 truncate">
+                <span className="text-right text-white/50 truncate hidden sm:block">
                   {totalVal.toLocaleString(undefined, {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}
                 </span>
 
-                <span className="text-right text-white/35 text-[11px] truncate">
+                <span className="text-right text-white/35 text-[9px] sm:text-[11px] truncate">
                   {new Date(trade.time).toLocaleTimeString(undefined, {
                     hour12: false,
                     hour: 'numeric',
